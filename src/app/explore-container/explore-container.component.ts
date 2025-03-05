@@ -7,7 +7,5 @@ import { Component, Input } from '@angular/core';
   standalone: false,
 })
 export class ExploreContainerComponent {
-
-  @Input() name?: string;
-
+  @Input() name!: string;
 }
