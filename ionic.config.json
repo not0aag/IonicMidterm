@@ -1,0 +1,7 @@
+{
+  "name": "midterm-project",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
