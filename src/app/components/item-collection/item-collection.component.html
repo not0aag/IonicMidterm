@@ -1,0 +1,120 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>{{ heading }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleView()" [attr.aria-label]="viewMode === 'list' ? 'Switch to grid view' : 'Switch to list view'">
+        <ion-icon slot="icon-only" [name]="viewMode === 'list' ? 'grid-outline' : 'list-outline'"></ion-icon>
+      </ion-button>
+      <ion-button (click)="openSort()" aria-label="Sort items">
+        <ion-icon slot="icon-only" name="swap-vertical-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      [value]="search"
+      (ionInput)="onSearch($event.detail.value)"
+      placeholder="Search items, tags, notes"
+      debounce="150"
+      aria-label="Search items"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="refresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="page-shell">
+    <div class="toolbar-row" *ngIf="showComposer">
+      <app-item-loader (dataEvent)="onLoaderData($event)"></app-item-loader>
+    </div>
+
+    <ion-item *ngIf="showComposer" class="composer" lines="none">
+      <ion-label position="stacked">Enter Message</ion-label>
+      <ion-input
+        [(ngModel)]="userMessage"
+        placeholder="Attach this note when you open an item"
+        aria-label="Enter Message"
+      ></ion-input>
+    </ion-item>
+
+    <div class="filters" *ngIf="categories.length || tags.length">
+      <button
+        type="button"
+        class="filter-chip"
+        *ngFor="let value of categories"
+        [class.active]="category === value"
+        (click)="setCategory(value)"
+      >
+        {{ value }}
+      </button>
+      <button
+        type="button"
+        class="filter-chip tag"
+        *ngFor="let value of tags"
+        [class.active]="tag === value"
+        (click)="setTag(value)"
+      >
+        #{{ value }}
+      </button>
+    </div>
+
+    <div *ngIf="!ready" class="skeleton-list" aria-hidden="true">
+      <ion-skeleton-text animated class="skeleton-card"></ion-skeleton-text>
+      <ion-skeleton-text animated class="skeleton-card"></ion-skeleton-text>
+      <ion-skeleton-text animated class="skeleton-card"></ion-skeleton-text>
+    </div>
+
+    <app-empty-state
+      *ngIf="ready && visibleItems.length === 0"
+      [title]="emptyTitle"
+      [message]="emptyMessage"
+      [actionLabel]="favoritesOnly || search || category || tag ? '' : 'Add item'"
+      (action)="openCreate()"
+    ></app-empty-state>
+
+    <div
+      *ngIf="ready && visibleItems.length > 0"
+      class="collection"
+      [class.grid]="viewMode === 'grid'"
+    >
+      <ng-container *ngIf="viewMode === 'list'">
+        <ion-item-sliding *ngFor="let item of visibleItems; trackBy: trackById">
+          <ion-item lines="none" class="slide-host">
+            <app-item-card
+              [item]="item"
+              viewMode="list"
+              (open)="openItem($event)"
+              (favorite)="toggleFavorite($event)"
+            ></app-item-card>
+          </ion-item>
+          <ion-item-options side="end">
+            <ion-item-option color="warning" (click)="toggleFavorite(item)">
+              <ion-icon slot="icon-only" [name]="item.favorite ? 'star' : 'star-outline'"></ion-icon>
+            </ion-item-option>
+            <ion-item-option color="danger" (click)="confirmDelete(item)">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-item-option>
+          </ion-item-options>
+        </ion-item-sliding>
+      </ng-container>
+      <ng-container *ngIf="viewMode === 'grid'">
+        <app-item-card
+          *ngFor="let item of visibleItems; trackBy: trackById"
+          [item]="item"
+          viewMode="grid"
+          (open)="openItem($event)"
+          (favorite)="toggleFavorite($event)"
+        ></app-item-card>
+      </ng-container>
+    </div>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" *ngIf="!favoritesOnly">
+    <ion-fab-button (click)="openCreate()" aria-label="Add item">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

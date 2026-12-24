@@ -1,2 +1,63 @@
-// For information on how to create your own theme, please see:
-// http://ionicframework.com/docs/theming/
+:root {
+  --ion-color-primary: #0f766e;
+  --ion-color-primary-rgb: 15, 118, 110;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0d6861;
+  --ion-color-primary-tint: #27847d;
+
+  --ion-color-secondary: #7c3aed;
+  --ion-color-secondary-rgb: 124, 58, 237;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #6d33d1;
+  --ion-color-secondary-tint: #894ef0;
+
+  --ion-color-warning: #d97706;
+  --ion-color-warning-rgb: 217, 119, 6;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #bf6905;
+  --ion-color-warning-tint: #dd851f;
+
+  --ion-background-color: #f4f1ea;
+  --ion-background-color-rgb: 244, 241, 234;
+  --ion-text-color: #1c1917;
+  --ion-text-color-rgb: 28, 25, 23;
+  --ion-toolbar-background: #f4f1ea;
+  --ion-item-background: transparent;
+  --ion-card-background: #ffffff;
+
+  --studio-surface: #ffffff;
+  --studio-border: rgba(28, 25, 23, 0.08);
+  --studio-shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+  --studio-chip: rgba(15, 118, 110, 0.1);
+  --studio-accent-soft: rgba(15, 118, 110, 0.12);
+}
+
+body.dark {
+  --ion-color-primary: #2dd4bf;
+  --ion-color-primary-rgb: 45, 212, 191;
+  --ion-color-primary-contrast: #042f2e;
+  --ion-color-primary-contrast-rgb: 4, 47, 46;
+  --ion-color-primary-shade: #28bba8;
+  --ion-color-primary-tint: #42d8c5;
+
+  --ion-background-color: #12141a;
+  --ion-background-color-rgb: 18, 20, 26;
+  --ion-text-color: #f5f5f4;
+  --ion-text-color-rgb: 245, 245, 244;
+  --ion-toolbar-background: #12141a;
+  --ion-card-background: #1c1f28;
+  --ion-color-medium: #c4c0bb;
+  --ion-color-medium-rgb: 196, 192, 187;
+  --ion-color-step-600: #c4c0bb;
+  --ion-tab-bar-color: #c4c0bb;
+  --ion-tab-bar-color-selected: #2dd4bf;
+
+  --studio-surface: #1c1f28;
+  --studio-border: rgba(245, 245, 244, 0.08);
+  --studio-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  --studio-chip: rgba(45, 212, 191, 0.14);
+  --studio-accent-soft: rgba(45, 212, 191, 0.16);
+}

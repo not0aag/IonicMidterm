@@ -1,0 +1,11 @@
+.field {
+  margin-bottom: 8px;
+  --background: var(--studio-surface);
+  border-radius: 14px;
+}
+
+.error {
+  color: var(--ion-color-danger);
+  margin: 0 8px 12px;
+  font-size: 0.85rem;
+}

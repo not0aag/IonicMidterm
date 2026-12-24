@@ -8,21 +8,34 @@ const routes: Routes = [
     component: TabsPage,
     children: [
       {
-        path: 'tab1',
-        loadChildren: () =>
-          import('../tab1/tab1.module').then((m) => m.Tab1PageModule),
+        path: 'items',
+        loadChildren: () => import('../pages/items/items.module').then((m) => m.ItemsPageModule),
       },
-
+      {
+        path: 'favorites',
+        loadChildren: () =>
+          import('../pages/favorites/favorites.module').then((m) => m.FavoritesPageModule),
+      },
+      {
+        path: 'settings',
+        loadChildren: () =>
+          import('../pages/settings/settings.module').then((m) => m.SettingsPageModule),
+      },
+      {
+        path: 'tab1',
+        redirectTo: '/tabs/items',
+        pathMatch: 'full',
+      },
       {
         path: '',
-        redirectTo: '/tabs/tab1',
+        redirectTo: '/tabs/items',
         pathMatch: 'full',
       },
     ],
   },
   {
     path: '',
-    redirectTo: '/tabs/tab1',
+    redirectTo: '/tabs/items',
     pathMatch: 'full',
   },
 ];

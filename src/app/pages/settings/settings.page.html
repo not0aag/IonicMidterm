@@ -1,0 +1,73 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Settings</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="page-shell">
+    <section class="settings-card">
+      <h2>Appearance</h2>
+      <ion-segment
+        [value]="settings.theme"
+        (ionChange)="onThemeChange($event)"
+        aria-label="Theme"
+      >
+        <ion-segment-button value="light">
+          <ion-label>Light</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="dark">
+          <ion-label>Dark</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="system">
+          <ion-label>System</ion-label>
+        </ion-segment-button>
+      </ion-segment>
+    </section>
+
+    <section class="settings-card">
+      <h2>Collection</h2>
+      <ion-item lines="none">
+        <ion-label>Default sort</ion-label>
+        <ion-select
+          interface="popover"
+          [value]="settings.defaultSort"
+          (ionChange)="onSortChange($event)"
+          aria-label="Default sort"
+        >
+          <ion-select-option value="name-asc">Name A–Z</ion-select-option>
+          <ion-select-option value="newest">Newest</ion-select-option>
+          <ion-select-option value="updated">Recently updated</ion-select-option>
+        </ion-select>
+      </ion-item>
+      <ion-item lines="none">
+        <ion-label>View</ion-label>
+        <ion-select
+          interface="popover"
+          [value]="settings.viewMode"
+          (ionChange)="onViewChange($event)"
+          aria-label="View mode"
+        >
+          <ion-select-option value="list">List</ion-select-option>
+          <ion-select-option value="grid">Grid</ion-select-option>
+        </ion-select>
+      </ion-item>
+    </section>
+
+    <section class="settings-card">
+      <h2>Data</h2>
+      <ion-button expand="block" fill="outline" (click)="exportData()">Export JSON</ion-button>
+      <ion-button expand="block" fill="outline" (click)="fileInput.click()">Import JSON</ion-button>
+      <input
+        #fileInput
+        class="visually-hidden"
+        type="file"
+        accept="application/json"
+        (change)="importData($event)"
+      />
+      <ion-button expand="block" color="danger" fill="outline" (click)="confirmReset()">
+        Reset to sample data
+      </ion-button>
+    </section>
+  </div>
+</ion-content>
