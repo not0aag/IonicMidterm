@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()">Cancel</ion-button>
+    </ion-buttons>
+    <ion-title>{{ title }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button strong="true" (click)="save()">Save</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="save()" novalidate>
+    <ion-item class="field" [class.invalid]="submitted && errors.name">
+      <ion-label position="stacked">Name</ion-label>
+      <ion-input
+        name="name"
+        [(ngModel)]="name"
+        maxlength="80"
+        required
+        aria-required="true"
+        autocomplete="off"
+      ></ion-input>
+    </ion-item>
+    <p class="error" *ngIf="submitted && errors.name">{{ errors.name }}</p>
+
+    <ion-item class="field">
+      <ion-label position="stacked">Description</ion-label>
+      <ion-textarea name="description" [(ngModel)]="description" maxlength="400" autoGrow="true"></ion-textarea>
+    </ion-item>
+    <p class="error" *ngIf="submitted && errors.description">{{ errors.description }}</p>
+
+    <ion-item class="field">
+      <ion-label position="stacked">Category</ion-label>
+      <ion-input name="category" [(ngModel)]="category" maxlength="40"></ion-input>
+    </ion-item>
+    <p class="error" *ngIf="submitted && errors.category">{{ errors.category }}</p>
+
+    <ion-item class="field">
+      <ion-label position="stacked">Tags</ion-label>
+      <ion-input
+        name="tags"
+        [(ngModel)]="tagsText"
+        placeholder="comma, separated, tags"
+      ></ion-input>
+    </ion-item>
+    <p class="error" *ngIf="submitted && errors.tags">{{ errors.tags }}</p>
+
+    <ion-item class="field">
+      <ion-label position="stacked">Image URL</ion-label>
+      <ion-input name="imageUrl" [(ngModel)]="imageUrl" type="url" inputmode="url"></ion-input>
+    </ion-item>
+    <p class="error" *ngIf="submitted && errors.imageUrl">{{ errors.imageUrl }}</p>
+  </form>
+</ion-content>

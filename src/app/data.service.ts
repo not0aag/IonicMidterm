@@ -1,13 +1,14 @@
 import { Injectable } from '@angular/core';
-import { MidtermData, MIDTERM_DATA } from './midterm';
+import { Item } from './models/item.model';
+import { ItemStoreService } from './services/item-store.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class DataService {
-  constructor() {}
+  constructor(private readonly store: ItemStoreService) {}
 
-  getData(): MidtermData[] {
-    return MIDTERM_DATA;
+  getData(): Item[] {
+    return this.store.snapshot();
   }
 }

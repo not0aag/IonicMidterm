@@ -8,12 +8,15 @@
         "project": ["tsconfig.json"],
         "createDefaultProgram": true
       },
+      "plugins": ["@typescript-eslint"],
       "extends": [
         "plugin:@angular-eslint/recommended",
         "plugin:@angular-eslint/template/process-inline-templates"
       ],
       "rules": {
         "@angular-eslint/prefer-standalone": "off",
+        "@typescript-eslint/no-explicit-any": "error",
+        "no-console": "error",
         "@angular-eslint/component-class-suffix": [
           "error",
           {

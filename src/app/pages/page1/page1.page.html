@@ -1,26 +1,8 @@
 <ion-header>
   <ion-toolbar>
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
-    </ion-buttons>
     <ion-title>Page1</ion-title>
   </ion-toolbar>
 </ion-header>
-
 <ion-content class="ion-padding">
-  <div *ngIf="item">
-    <ion-card>
-      <ion-card-header>
-        <ion-card-title>{{ item.name }}</ion-card-title>
-      </ion-card-header>
-      <ion-card-content>
-        <p><strong>ID:</strong> {{ item.id }}</p>
-        <p><strong>Description:</strong> {{ item.description }}</p>
-        <p><strong>Message:</strong> {{ message }}</p>
-      </ion-card-content>
-    </ion-card>
-  </div>
-  <div *ngIf="!item">
-    <p>No item data available.</p>
-  </div>
+  <p>{{ status }}</p>
 </ion-content>

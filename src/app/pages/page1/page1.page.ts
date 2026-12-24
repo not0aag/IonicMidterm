@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { MidtermData } from '../../midterm';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ItemStoreService } from '../../services/item-store.service';
+import { parseLegacyItemParam, parseLegacyMessage } from '../../utils/legacy-params';
 
 @Component({
   selector: 'app-page1',
@@ -9,25 +10,29 @@ import { MidtermData } from '../../midterm';
   standalone: false,
 })
 export class Page1Page implements OnInit {
-  item: MidtermData | undefined;
-  message: string = '';
+  status = 'Opening item…';
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+    private readonly store: ItemStoreService,
+  ) {}
 
-  ngOnInit() {
-    console.log('Page1 initialized');
-    this.route.queryParams.subscribe((params) => {
-      console.log('Query params received:', params);
-      if (params && params['item']) {
-        try {
-          this.item = JSON.parse(params['item']);
-          this.message = params['message'];
-          console.log('Parsed item:', this.item);
-          console.log('Message:', this.message);
-        } catch (e) {
-          console.error('Error parsing item:', e);
-        }
-      }
-    });
+  async ngOnInit(): Promise<void> {
+    const params = this.route.snapshot.queryParamMap;
+    const legacy = parseLegacyItemParam(params.get('item'));
+    const message = parseLegacyMessage(params.get('message'));
+
+    if (!legacy) {
+      await this.router.navigate(['/tabs/items'], { replaceUrl: true });
+      return;
+    }
+
+    if (!this.store.isReady()) {
+      await this.store.load();
+    }
+
+    const item = await this.store.upsertLegacy(legacy, message);
+    await this.router.navigate(['/items', item.id], { replaceUrl: true });
   }
 }

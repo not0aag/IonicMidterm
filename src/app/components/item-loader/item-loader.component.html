@@ -1,0 +1,11 @@
+<ion-button
+  fill="outline"
+  size="small"
+  class="refresh-btn"
+  [disabled]="refreshing"
+  (click)="getData()"
+  aria-label="Refresh items"
+>
+  <ion-icon slot="start" name="refresh-outline" aria-hidden="true"></ion-icon>
+  {{ refreshing ? 'Refreshing…' : 'Refresh' }}
+</ion-button>
